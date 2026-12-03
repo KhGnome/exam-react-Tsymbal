@@ -8,3 +8,4 @@ function FilmCard({ film }) {
     </article>
   )
 }
+export default FilmCard
