@@ -63,16 +63,20 @@ const sortedFilms = [...filteredFilms].sort((a, b) => {
       <Header title="Кінотека Ghibli" />
 
       <h1>Фільми студії Ghibli</h1>
-      <FilmFilters filters={filters} onFilterChange={handleFilterChange} onResetFilters={handleResetFilters} />
+      <FilmFilters
+          filters={filters}
+          onChange={handleFilterChange}
+          onReset={handleResetFilters}
+        />
       <p>
-        Отримано фільмів: {data.length} з {data.length}
+        Отримано фільмів: {sortedFilms.length} з {totalFilms}
       </p>
 
-      {visibleFilms.length === 0 ? (
+      {sortedFilms.length === 0 ? (
         <p>фільми не знайдено.</p>
       ) : (
       <div className="film-grid">
-        {films.map((film) => (
+        {sortedFilms.map((film) => (
           <FilmCard key={film.id} film={film} />
         ))}
       </div>
