@@ -1,25 +1,38 @@
 import { useState } from 'react'
-import heroImg from './assets/hero.png'
-import reactLogo from './assets/react.svg'
-import viteLogo from './assets/vite.svg'
 import './App.css'
-import {FILMS_URL} from './config'
+import {FILMS_URL} from './api/endpoints'
 import { useFetch } from './hooks/useFetch'
-import Header from './components/Header'
-import Footer from './components/Footer'
+import FilmCard from './components/FilmCard/FilmCard'
+import Header from './components/Header/Header'
+import Footer from './components/Footer/Footer'
 
 function App() {
   const [count, setCount] = useState(0)
+  const { data, isLoading, error, reload } = useFetch(FILMS_URL)
 
+   if (isLoading) return <p>⏳ Завантажуємо фільми...</p>
+if (error) return <p>⚠️ Не вдалося завантажити фільми: {error}</p>
+
+const films = Array.isArray(data) ? data : []
+ 
   return (
-    <>
-      <Header title="Кінотека Ghibli" />
     <main>
-    <h1>Фільми студії Ghibli</h1>
-    </main>
-    <Footer author="Mykhailo Tsymbal" />
+      <Header title="Кінотека Ghibli" />
 
-    </>
+      <h1>Фільми студії Ghibli</h1>
+      <p>
+        Отримано фільмів: {data.length} з {data.length}
+      </p>
+
+      <div className="film-grid">
+        {films.map((film) => (
+          <FilmCard key={film.id} film={film} />
+        ))}
+      </div>
+      <Footer author="Mykhailo Tsymbal" />
+    </main>
+      
+    
   )
 }
 

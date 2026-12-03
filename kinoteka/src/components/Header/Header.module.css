@@ -1,0 +1,20 @@
+.header{
+  background-color: #1e293b;
+  color: #f8fafc;
+  padding: 1rem 1.5rem;
+  border-bottom: 1px solid #334155;
+}
+
+.inner{
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo{
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
